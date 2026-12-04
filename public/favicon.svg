@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <circle cx="60" cy="60" r="58" fill="#111111" stroke="#FFD000" stroke-width="4"/>
+  <circle cx="60" cy="60" r="52" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+  <!-- Uganda Ribbon -->
+  <path d="M18 76 Q60 66 102 72 L100 77 Q60 71 20 81 Z" fill="#111111"/>
+  <path d="M20 81 Q60 71 100 77 L98 82 Q60 76 22 86 Z" fill="#FFD000"/>
+  <path d="M22 86 Q60 76 98 82 L95 86 Q60 81 25 90 Z" fill="#D90000"/>
+  <!-- Typography -->
+  <text x="60" y="45" text-anchor="middle" font-family="Arial Black, Montserrat, sans-serif" font-weight="900" font-size="20" fill="#111111">GEN Z</text>
+  <text x="60" y="64" text-anchor="middle" font-family="Arial Black, Montserrat, sans-serif" font-weight="900" font-size="15" fill="#111111">FOR MK</text>
+  <!-- Youth Silhouettes -->
+  <circle cx="60" cy="89" r="7" fill="#111111"/>
+  <path d="M48 106 C48 97 72 97 72 106 Z" fill="#111111"/>
+  <circle cx="43" cy="92" r="5.5" fill="#111111"/>
+  <path d="M34 106 C34 99 52 99 52 106 Z" fill="#111111"/>
+  <circle cx="77" cy="92" r="5.5" fill="#111111"/>
+  <path d="M68 106 C68 99 86 99 86 106 Z" fill="#111111"/>
+</svg>
