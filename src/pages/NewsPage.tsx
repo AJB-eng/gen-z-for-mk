@@ -4,6 +4,7 @@ import { ArrowRight, Calendar, ChevronLeft, ChevronRight, Search, Star, User } f
 import { PageMeta } from '../components/PageMeta';
 import { PageBanner } from '../components/PageBanner';
 import { fetchPublishedNews } from '../services/api';
+import { assetUrl } from '../lib/assets';
 import type { NewsArticle, NewsCategory } from '../types/database';
 
 const NEWS_CATEGORIES: ('All' | NewsCategory)[] = [
@@ -148,7 +149,7 @@ export const NewsPage: React.FC = () => {
                   className="lg:col-span-6 aspect-[16/10] lg:aspect-auto block overflow-hidden bg-zinc-900"
                 >
                   <img
-                    src={featuredArticle.featured_image_url || '/images/news-rally.jpg'}
+                    src={assetUrl(featuredArticle.featured_image_url, '/images/news-rally.jpg')}
                     alt={featuredArticle.headline}
                     className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
                   />
@@ -217,7 +218,7 @@ export const NewsPage: React.FC = () => {
                       className="aspect-[16/10] bg-zinc-100 block overflow-hidden"
                     >
                       <img
-                        src={item.featured_image_url || '/images/news-symposium.jpg'}
+                        src={assetUrl(item.featured_image_url, '/images/news-symposium.jpg')}
                         alt={item.headline}
                         loading="lazy"
                         className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"

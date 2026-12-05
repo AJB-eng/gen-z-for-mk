@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { PageMeta } from '../components/PageMeta';
 import { PageBanner } from '../components/PageBanner';
+import { assetUrl } from '../lib/assets';
 
 export const AboutPage: React.FC = () => {
   return (
@@ -77,7 +78,7 @@ export const AboutPage: React.FC = () => {
           <div className="lg:col-span-6">
             <div className="relative rounded-2xl overflow-hidden shadow-xl border border-zinc-200">
               <img
-                src="/images/about-unity.jpg"
+                src={assetUrl('/images/about-unity.jpg')}
                 alt="Diverse young Ugandan leaders standing together outdoors in Kampala"
                 className="w-full h-full object-cover aspect-[4/3]"
               />

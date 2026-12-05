@@ -4,6 +4,7 @@ import { Calendar, Download, Eye, FileText, Search, X } from 'lucide-react';
 import { PageMeta } from '../components/PageMeta';
 import { PageBanner } from '../components/PageBanner';
 import { fetchPublicReports } from '../services/api';
+import { assetUrl } from '../lib/assets';
 import type { ReportCategory, ReportItem } from '../types/database';
 
 const REPORT_CATEGORIES: ('All' | ReportCategory)[] = [
@@ -164,7 +165,7 @@ export const ReportsPage: React.FC = () => {
                     <span>Preview PDF</span>
                   </button>
                   <a
-                    href={rep.file_url}
+                    href={assetUrl(rep.file_url)}
                     download
                     target="_blank"
                     rel="noopener noreferrer"
@@ -202,7 +203,7 @@ export const ReportsPage: React.FC = () => {
               </div>
               <div className="flex items-center gap-2 shrink-0">
                 <a
-                  href={previewItem.file_url}
+                  href={assetUrl(previewItem.file_url)}
                   download
                   className="inline-flex items-center gap-1.5 bg-[#FFD000] text-[#111111] font-bold text-xs px-3.5 py-1.5 rounded-full"
                 >
@@ -220,7 +221,7 @@ export const ReportsPage: React.FC = () => {
               </div>
             </div>
             <object
-              data={previewItem.file_url}
+              data={assetUrl(previewItem.file_url)}
               type="application/pdf"
               aria-label={previewItem.title}
               className="flex-1 w-full bg-zinc-100"
@@ -231,7 +232,7 @@ export const ReportsPage: React.FC = () => {
                   download the official PDF directly:
                 </p>
                 <a
-                  href={previewItem.file_url}
+                  href={assetUrl(previewItem.file_url)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 bg-[#FFD000] text-[#111111] font-extrabold text-xs px-5 py-2.5 rounded-full"

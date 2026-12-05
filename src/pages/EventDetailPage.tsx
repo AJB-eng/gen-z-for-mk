@@ -13,6 +13,7 @@ import {
 import { PageMeta } from '../components/PageMeta';
 import { PageBanner } from '../components/PageBanner';
 import { fetchEventBySlug, submitEventRegistration } from '../services/api';
+import { assetUrl } from '../lib/assets';
 import { useToast } from '../context/ToastContext';
 import type { EventItem } from '../types/database';
 
@@ -152,7 +153,7 @@ export const EventDetailPage: React.FC = () => {
           <div className="lg:col-span-7 bg-white rounded-2xl border border-zinc-200 overflow-hidden shadow-xs">
             <div className="aspect-[16/9] bg-zinc-100">
               <img
-                src={event.image_url || '/images/event-summit.jpg'}
+                src={assetUrl(event.image_url, '/images/event-summit.jpg')}
                 alt={event.title}
                 className="w-full h-full object-cover"
               />

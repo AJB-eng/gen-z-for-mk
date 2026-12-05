@@ -12,6 +12,7 @@ import {
 import { PageMeta } from '../components/PageMeta';
 import { PageBanner } from '../components/PageBanner';
 import { fetchPublishedEvents } from '../services/api';
+import { assetUrl } from '../lib/assets';
 import type { EventItem } from '../types/database';
 
 export const EventsPage: React.FC = () => {
@@ -269,7 +270,7 @@ export const EventsPage: React.FC = () => {
                     className="md:col-span-4 relative aspect-[16/10] md:aspect-auto bg-zinc-100 block"
                   >
                     <img
-                      src={ev.image_url || '/images/event-summit.jpg'}
+                      src={assetUrl(ev.image_url, '/images/event-summit.jpg')}
                       alt={ev.title}
                       loading="lazy"
                       className="w-full h-full object-cover"

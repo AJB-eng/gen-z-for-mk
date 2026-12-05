@@ -3,6 +3,7 @@ import { Calendar, Download, Eye, FolderOpen, Search, ShieldCheck, X } from 'luc
 import { PageMeta } from '../components/PageMeta';
 import { PageBanner } from '../components/PageBanner';
 import { fetchPublicDocuments } from '../services/api';
+import { assetUrl } from '../lib/assets';
 import type { DocumentCategory, DocumentItem } from '../types/database';
 
 const DOC_CATEGORIES: ('All' | DocumentCategory)[] = [
@@ -167,7 +168,7 @@ export const DocumentsPage: React.FC = () => {
                       <span>Preview</span>
                     </button>
                     <a
-                      href={doc.file_url}
+                      href={assetUrl(doc.file_url)}
                       download
                       target="_blank"
                       rel="noopener noreferrer"
@@ -205,7 +206,7 @@ export const DocumentsPage: React.FC = () => {
               </div>
               <div className="flex items-center gap-2 shrink-0">
                 <a
-                  href={previewDoc.file_url}
+                  href={assetUrl(previewDoc.file_url)}
                   download
                   className="inline-flex items-center gap-1.5 bg-[#FFD000] text-[#111111] font-bold text-xs px-3.5 py-1.5 rounded-full"
                 >
@@ -223,7 +224,7 @@ export const DocumentsPage: React.FC = () => {
               </div>
             </div>
             <object
-              data={previewDoc.file_url}
+              data={assetUrl(previewDoc.file_url)}
               type="application/pdf"
               aria-label={previewDoc.title}
               className="flex-1 w-full bg-zinc-100"
@@ -234,7 +235,7 @@ export const DocumentsPage: React.FC = () => {
                   download the official PDF directly:
                 </p>
                 <a
-                  href={previewDoc.file_url}
+                  href={assetUrl(previewDoc.file_url)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 bg-[#FFD000] text-[#111111] font-extrabold text-xs px-5 py-2.5 rounded-full"

@@ -4,6 +4,7 @@ import { ArrowLeft, Calendar, Link2, Share2, User } from 'lucide-react';
 import { PageMeta } from '../components/PageMeta';
 import { PageBanner } from '../components/PageBanner';
 import { fetchNewsBySlug, fetchPublishedNews } from '../services/api';
+import { assetUrl } from '../lib/assets';
 import { useToast } from '../context/ToastContext';
 import type { NewsArticle } from '../types/database';
 
@@ -88,7 +89,7 @@ export const NewsDetailPage: React.FC = () => {
           {article.featured_image_url && (
             <div className="aspect-[16/9] bg-zinc-100">
               <img
-                src={article.featured_image_url}
+                src={assetUrl(article.featured_image_url)}
                 alt={article.headline}
                 className="w-full h-full object-cover"
               />

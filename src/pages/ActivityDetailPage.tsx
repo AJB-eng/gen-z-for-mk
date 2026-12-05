@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, Calendar, MapPin, Tag } from 'lucide-react';
 import { PageMeta } from '../components/PageMeta';
 import { PageBanner } from '../components/PageBanner';
 import { fetchActivityBySlug, fetchPublishedActivities } from '../services/api';
+import { assetUrl } from '../lib/assets';
 import type { Activity } from '../types/database';
 
 export const ActivityDetailPage: React.FC = () => {
@@ -78,7 +79,7 @@ export const ActivityDetailPage: React.FC = () => {
         <div className="bg-white rounded-2xl border border-zinc-200 overflow-hidden shadow-sm">
           <div className="aspect-[16/9] bg-zinc-100">
             <img
-              src={activity.cover_image_url || '/images/activity-trees.jpg'}
+              src={assetUrl(activity.cover_image_url, '/images/activity-trees.jpg')}
               alt={activity.title}
               className="w-full h-full object-cover"
             />
@@ -117,7 +118,7 @@ export const ActivityDetailPage: React.FC = () => {
                   {activity.gallery_urls.map((imgUrl, idx) => (
                     <img
                       key={imgUrl + idx}
-                      src={imgUrl}
+                      src={assetUrl(imgUrl)}
                       alt={`${activity.title} photograph ${idx + 1}`}
                       loading="lazy"
                       className="rounded-xl border border-zinc-200 aspect-[16/10] object-cover w-full"

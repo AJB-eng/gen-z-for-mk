@@ -4,6 +4,7 @@ import { ArrowRight, Calendar, MapPin, Search } from 'lucide-react';
 import { PageMeta } from '../components/PageMeta';
 import { PageBanner } from '../components/PageBanner';
 import { fetchPublishedActivities } from '../services/api';
+import { assetUrl } from '../lib/assets';
 import type { Activity, ActivityCategory, ActivityStatus } from '../types/database';
 
 const CATEGORIES: ('All' | ActivityCategory)[] = [
@@ -171,7 +172,7 @@ export const ActivitiesPage: React.FC = () => {
                   className="relative aspect-[16/9] bg-zinc-100 block overflow-hidden"
                 >
                   <img
-                    src={item.cover_image_url || '/images/activity-trees.jpg'}
+                    src={assetUrl(item.cover_image_url, '/images/activity-trees.jpg')}
                     alt={item.title}
                     loading="lazy"
                     className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"

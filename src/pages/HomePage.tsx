@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { PageMeta } from '../components/PageMeta';
 import { fetchPublishedEvents, fetchPublishedNews } from '../services/api';
+import { assetUrl } from '../lib/assets';
 import type { EventItem, NewsArticle } from '../types/database';
 
 interface QuickCard {
@@ -137,7 +138,7 @@ export const HomePage: React.FC = () => {
         {/* Hero Background Photograph */}
         <div className="absolute inset-0">
           <img
-            src="/images/hero-gathering.jpg"
+            src={assetUrl('/images/hero-gathering.jpg')}
             alt="Energised Ugandan youth gathered outdoors in unity"
             className="w-full h-full object-cover object-[68%_18%] sm:object-[center_18%]"
             fetchPriority="high"
@@ -258,7 +259,7 @@ export const HomePage: React.FC = () => {
                     className="sm:col-span-5 block overflow-hidden rounded-xl aspect-[16/11] bg-zinc-100"
                   >
                     <img
-                      src={primaryNews.featured_image_url || '/images/news-rally.jpg'}
+                      src={assetUrl(primaryNews.featured_image_url, '/images/news-rally.jpg')}
                       alt={primaryNews.headline}
                       loading="lazy"
                       className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
@@ -323,7 +324,7 @@ export const HomePage: React.FC = () => {
                     className="sm:col-span-5 relative block overflow-hidden rounded-xl aspect-[16/11] bg-zinc-100"
                   >
                     <img
-                      src={primaryEvent.image_url || '/images/event-summit.jpg'}
+                      src={assetUrl(primaryEvent.image_url, '/images/event-summit.jpg')}
                       alt={primaryEvent.title}
                       loading="lazy"
                       className="w-full h-full object-cover"
@@ -516,7 +517,7 @@ export const HomePage: React.FC = () => {
                       className="aspect-[16/10] bg-zinc-100 overflow-hidden block"
                     >
                       <img
-                        src={article.featured_image_url || '/images/news-symposium.jpg'}
+                        src={assetUrl(article.featured_image_url, '/images/news-symposium.jpg')}
                         alt={article.headline}
                         loading="lazy"
                         className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
