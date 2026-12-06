@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { BrandLogo } from '../../components/BrandLogo';
 import { PageMeta } from '../../components/PageMeta';
+import { PasswordInput } from '../../components/PasswordInput';
 import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
 
@@ -234,19 +235,16 @@ export const PortalLoginPage: React.FC = () => {
                         Forgot password?
                       </button>
                     </div>
-                    <div className="relative">
-                      <KeyRound className="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-                      <input
-                        id="portal-password"
-                        type="password"
-                        autoComplete="current-password"
-                        required
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        placeholder="Enter your password"
-                        className="w-full pl-10 pr-4 py-3 rounded-xl border border-zinc-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#FFD000]"
-                      />
-                    </div>
+                    <PasswordInput
+                      id="portal-password"
+                      autoComplete="current-password"
+                      required
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      placeholder="Enter your password"
+                      leftIcon={<KeyRound className="w-4 h-4 text-zinc-400" />}
+                      className="py-3 rounded-xl border border-zinc-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#FFD000]"
+                    />
                   </div>
 
                   <button

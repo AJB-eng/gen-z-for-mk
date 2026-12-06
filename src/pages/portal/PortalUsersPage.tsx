@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { KeyRound, Plus, ShieldCheck } from 'lucide-react';
 import { PageMeta } from '../../components/PageMeta';
+import { PasswordInput } from '../../components/PasswordInput';
 import {
   adminFetchAdminUsers,
   adminRegisterAdminProfileRecord,
@@ -270,13 +271,14 @@ export const PortalUsersPage: React.FC = () => {
             <span>Update Your Password</span>
           </h3>
           <form onSubmit={handlePasswordChange} className="mt-4 flex flex-col sm:flex-row gap-3">
-            <input
-              type="password"
+            <PasswordInput
+              autoComplete="new-password"
               required
               value={newPassword}
               onChange={(e) => setNewPassword(e.target.value)}
               placeholder="New password (min. 8 characters)"
-              className="flex-1 px-3.5 py-2.5 rounded-xl border border-zinc-300 text-sm"
+              wrapperClassName="flex-1"
+              className="py-2.5 rounded-xl border border-zinc-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#FFD000]"
             />
             <button
               type="submit"
