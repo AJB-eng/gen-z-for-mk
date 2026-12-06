@@ -1,4 +1,5 @@
 import React from 'react';
+import { assetUrl } from '../lib/assets';
 
 interface BrandLogoProps {
   size?: 'sm' | 'md' | 'lg';
@@ -6,8 +7,9 @@ interface BrandLogoProps {
 }
 
 /**
- * Circular movement emblem faithful to the supplied visual reference screenshot.
- * Can be swapped cleanly with a verified official SVG/PNG asset once supplied by the Secretariat.
+ * Official GEN Z'S 4 GEN MK circular crest logo extracted from the supplied brand PDF:
+ * black disc, red outer ring, twin yellow rings, curved white typography, yellow "4",
+ * and the crisp white stencil portrait.
  */
 export const BrandLogo: React.FC<BrandLogoProps> = ({ size = 'md', className = '' }) => {
   const dimensions =
@@ -17,77 +19,91 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({ size = 'md', className = '
       ? 'w-20 h-20 sm:w-24 sm:h-24'
       : 'w-14 h-14 sm:w-16 sm:h-16';
 
+  const uid = React.useId().replace(/:/g, '');
+  const clipId = `logoPortraitClip-${uid}`;
+  const topArcId = `logoTopArc-${uid}`;
+  const bottomArcId = `logoBottomArc-${uid}`;
+
   return (
     <div
       className={`relative inline-flex items-center justify-center rounded-full select-none shrink-0 ${dimensions} ${className}`}
       aria-hidden="true"
     >
-      <svg viewBox="0 0 120 120" className="w-full h-full drop-shadow-md">
-        {/* Outer Black & Yellow Ring */}
-        <circle cx="60" cy="60" r="58" fill="#111111" stroke="#111111" strokeWidth="2" />
-        <circle cx="60" cy="60" r="54" fill="#FFFFFF" stroke="#FFD000" strokeWidth="4.5" />
+      <svg viewBox="0 0 1000 1000" className="w-full h-full drop-shadow-md">
+        <defs>
+          <clipPath id={clipId}>
+            <circle cx="500" cy="486" r="294" />
+          </clipPath>
+          <path id={topArcId} d="M 155,500 A 345,345 0 1,1 845,500" />
+          <path id={bottomArcId} d="M 110,500 A 390,390 0 0,0 890,500" />
+        </defs>
 
-        {/* GEN Z FOR MK Emblem Text */}
-        <text
-          x="60"
-          y="41"
-          textAnchor="middle"
-          fontFamily="Montserrat, Arial Black, sans-serif"
-          fontWeight="900"
-          fontSize="21"
-          letterSpacing="-0.5"
-          fill="#111111"
-        >
-          GEN Z
-        </text>
+        {/* Outer Black Disc */}
+        <circle cx="500" cy="500" r="492" fill="#000000" />
 
-        {/* Mini Uganda Flag Accent beside FOR MK */}
-        <g transform="translate(21, 47)">
-          <rect x="0" y="0" width="13" height="2.6" fill="#111111" />
-          <rect x="0" y="2.6" width="13" height="2.6" fill="#FFD000" />
-          <rect x="0" y="5.2" width="13" height="2.6" fill="#D90000" />
-          <rect x="0" y="7.8" width="13" height="2.6" fill="#111111" />
-          <rect x="0" y="10.4" width="13" height="2.6" fill="#FFD000" />
-        </g>
+        {/* Outer Red Ring & Outer Yellow Ring */}
+        <circle cx="500" cy="500" r="479" fill="none" stroke="#D60000" strokeWidth="26" />
+        <circle cx="500" cy="500" r="459" fill="none" stroke="#FFF503" strokeWidth="14" />
 
-        <text
-          x="67"
-          y="59"
-          textAnchor="middle"
-          fontFamily="Montserrat, Arial Black, sans-serif"
-          fontWeight="900"
-          fontSize="14.5"
-          letterSpacing="-0.4"
-          fill="#111111"
-        >
-          FOR MK
-        </text>
+        {/* Inner Yellow Ring */}
+        <circle cx="500" cy="500" r="312" fill="none" stroke="#FFF503" strokeWidth="16" />
 
-        {/* Sweeping Ugandan Tri-Colour Ribbon */}
-        <path d="M16 74 Q60 64 104 69 L102 74 Q60 69 18 79 Z" fill="#111111" />
-        <path d="M18 79 Q60 69 102 74 L100 79 Q60 74 20 84 Z" fill="#FFD000" />
-        <path d="M20 84 Q60 74 100 79 L97 83.5 Q60 78.5 23 88 Z" fill="#D90000" />
-
-        {/* Clip bottom inside inner circle for youth silhouettes */}
-        <clipPath id="emblemInnerClip">
-          <circle cx="60" cy="60" r="51.5" />
-        </clipPath>
-        <g clipPath="url(#emblemInnerClip)">
-          {/* Left silhouette */}
-          <circle cx="42" cy="91" r="6.5" fill="#111111" />
-          <path d="M31 112 C31 99 53 99 53 112 Z" fill="#111111" />
-          {/* Right silhouette */}
-          <circle cx="78" cy="91" r="6.5" fill="#111111" />
-          <path d="M67 112 C67 99 89 99 89 112 Z" fill="#111111" />
-          {/* Center foreground youth leader silhouette */}
-          <circle cx="60" cy="87" r="8" fill="#111111" stroke="#FFFFFF" strokeWidth="1.2" />
-          <path
-            d="M46 113 C46 97 74 97 74 113 Z"
-            fill="#111111"
-            stroke="#FFFFFF"
-            strokeWidth="1.2"
+        {/* Official White Stencil Portrait */}
+        <g clipPath={`url(#${clipId})`}>
+          <image
+            href={assetUrl('/images/logo-portrait.png')}
+            x="216"
+            y="212"
+            width="568"
+            height="568"
+            preserveAspectRatio="xMidYMid meet"
           />
         </g>
+
+        {/* Curved Top Typography: GEN Z'S */}
+        <text
+          fill="#FFFFFF"
+          fontFamily="Montserrat, Arial Black, sans-serif"
+          fontWeight="800"
+          fontSize="94"
+          letterSpacing="3"
+        >
+          <textPath href={`#${topArcId}`} startOffset="50%" textAnchor="middle">
+            GEN Z’S
+          </textPath>
+        </text>
+
+        {/* Curved Bottom Typography: GEN MK */}
+        <text
+          fill="#FFFFFF"
+          fontFamily="Montserrat, Arial Black, sans-serif"
+          fontWeight="800"
+          fontSize="92"
+          letterSpacing="4"
+        >
+          <textPath
+            href={`#${bottomArcId}`}
+            startOffset="50%"
+            textAnchor="middle"
+            dominantBaseline="central"
+          >
+            GEN MK
+          </textPath>
+        </text>
+
+        {/* Bold Wide Yellow 4 */}
+        <text
+          x="500"
+          y="768"
+          textAnchor="middle"
+          fill="#FFF503"
+          fontFamily="Montserrat, Arial Black, sans-serif"
+          fontWeight="900"
+          fontSize="260"
+          transform="translate(500,0) scale(1.18, 0.96) translate(-500,0)"
+        >
+          4
+        </text>
       </svg>
     </div>
   );
